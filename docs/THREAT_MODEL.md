@@ -194,7 +194,12 @@ The source is there to inspect. A wheel pulled from a package index is not the
 thing you inspected. usb-bouncer does not ship as a signed application bundle,
 so the permission prompt does not name usb-bouncer at all. On a real run
 (macOS, December 2026) the Input Monitoring prompt named the terminal app the
-command was started from, and the grant went to that terminal. Every program
+command was started from, and the grant went to that terminal. The dialog is
+titled "Keystroke Receiving" and reads: "[app] would like to receive keystrokes
+from any application." When the test suite was run by a coding agent, [app] was
+the agent ("claude"), not usb-bouncer or Python. The prompt names whatever
+process sits at the top of the chain, so it tells you who will hold the
+permission, not what will use it. Every program
 later run from it inherits the same access, and the prompt gives you no
 code-signing identity to check against the source you read. Install from a published package
 and you are trusting the distribution path as well as the code.

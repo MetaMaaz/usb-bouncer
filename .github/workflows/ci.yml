@@ -40,14 +40,16 @@ jobs:
           coverage report >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
 
   static:
-    runs-on: macos-latest
+    # Lint, types and audit don't need a Mac, and macOS runners can sit in
+    # the queue for 15 minutes. pyright still checks as Darwin (pyproject).
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - name: Install
-        run: pip install -e ".[dev,hid]"
+        run: pip install -e ".[dev]"
       - name: Lint
         run: ruff check . && ruff format --check .
       - name: Type check
