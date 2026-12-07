@@ -104,10 +104,10 @@ input value, which the session-wide CGEventTap cannot. That turns "something
 typed fast" into "this device typed fast", which is the alert you actually
 want.
 
-**ATT&CK tags.** Timing alerts are tagged T1056.001 (Input Capture:
-Keylogging). That describes what the detector does, not what the attacker
-does. T1059 for the commands typed plus T1200 (Hardware Additions) for the
-device would be more accurate.
+**ATT&CK tags.** Timing alerts shipped in v1.0.0 tagged T1056.001 (Input
+Capture: Keylogging). That describes what the detector does, not what the
+attacker does. After v1.0.0 they were changed to T1059 for the commands typed
+plus T1200 (Hardware Additions) for the device.
 
 **Verify before documenting, by default.** Every claim about tool output now
 needs a fixture or a command transcript in the PR that makes it. I'd have

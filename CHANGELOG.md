@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `hid_timing_alert` events are tagged T1059 and T1200 instead of T1056.001,
+  which described keylogging rather than injection.
+
 ## 1.0.0
 
 - Release workflow: pushing a `v*` tag runs the checks, builds the wheel and
