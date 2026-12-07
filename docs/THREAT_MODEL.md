@@ -190,8 +190,11 @@ you trust, and revoke it when you are not running timing analysis.
 Reading the source and installing the tool are two different trust decisions.
 The source is there to inspect. A wheel pulled from a package index is not the
 thing you inspected. usb-bouncer does not ship as a signed application bundle,
-so the permission prompt names an executable and gives you no code-signing
-identity to check against the source you read. Install from a published package
+so the permission prompt does not name usb-bouncer at all. On a real run
+(macOS, December 2026) the Input Monitoring prompt named the terminal app the
+command was started from, and the grant went to that terminal. Every program
+later run from it inherits the same access, and the prompt gives you no
+code-signing identity to check against the source you read. Install from a published package
 and you are trusting the distribution path as well as the code.
 
 One part of this is enforced mechanically. A test fails if the constant
