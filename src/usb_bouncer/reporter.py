@@ -67,7 +67,10 @@ def print_verdicts(verdicts: list[Verdict]) -> None:
             ", ".join(v.fired) or _MISSING,
         )
     Console().print(table)
-    Console().print("GREEN means nothing scored high enough to flag. It does not mean the device is safe.", style="dim")
+    Console().print(
+        "GREEN means nothing scored high enough to flag. It does not mean the device is safe.",
+        style="dim",
+    )
 
 
 def _stamp() -> str:
