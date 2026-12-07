@@ -76,7 +76,7 @@ def _watch(args: argparse.Namespace) -> int:
                 threshold_ms=args.hid_threshold_ms,
                 window=args.hid_window,
                 suspects=[events.device_block(d) for d in suspects],
-                attack_ids=["T1056.001", "T1059"],
+                attack_ids=["T1059", "T1200"],
             )
         )
         message = f"keystroke injection suspected: median gap {gap * 1000:.0f} ms"
