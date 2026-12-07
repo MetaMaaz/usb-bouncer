@@ -28,6 +28,7 @@ target-version = "py311"
 [tool.pyright]
 typeCheckingMode = "standard"
 pythonVersion = "3.11"
+pythonPlatform = "Darwin"
 include = ["src", "tests"]
 extraPaths = ["src"]
 
