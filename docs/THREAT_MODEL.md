@@ -73,11 +73,13 @@ no notion of a device lying about its class.
 (0x03) when its form factor and other descriptors suggest storage is scored
 heavily.
 
-### 4.2 Keystroke injection — T1056.001 (Input Capture) + T1059
+### 4.2 Keystroke injection — T1059 (Command and Scripting Interpreter) + T1200
 
 The classic Rubber Ducky pattern: once trusted as a keyboard, the device types a
-payload faster than any human could. T1056.001 covers the input-stream abuse;
-T1059 covers whatever the injected keystrokes actually execute.
+payload faster than any human could. T1059 covers whatever the injected
+keystrokes actually execute; T1200 covers the device that typed them. An earlier
+draft used T1056.001 (Input Capture: Keylogging), which describes reading
+keystrokes, not injecting them.
 
 *Detection:* keystroke-timing analysis. Sustained inter-arrival times below a
 human threshold (~40 ms median over a rolling window) indicate a machine, not
