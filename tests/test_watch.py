@@ -115,6 +115,8 @@ def test_watch_command_logs_verdicts_and_notifies_on_red(monkeypatch, capsys, tm
         ("device_detached", "Mouse"),
     ]
     assert records[1]["verdict"] == "RED"
+    # A detach record names the vendor the same way the verdict did.
+    assert records[2]["device"]["vendor_name"] == records[0]["device"]["vendor_name"] is not None
     assert notified == ["Bad: storage_and_hid"]
     out = capsys.readouterr().out
     assert "attached" in out and "detached" in out

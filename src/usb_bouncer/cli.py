@@ -7,6 +7,7 @@ import sys
 import time
 from collections import deque
 from collections.abc import Callable
+from dataclasses import replace
 
 from . import __version__, analyzer, events, hid_watch, ioreg, monitor, reporter, usb_ids
 from .model import Device
@@ -55,6 +56,7 @@ def _watch(args: argparse.Namespace) -> int:
             reporter.notify("usb-bouncer: RED device", f"{d.name}: {', '.join(v.fired)}")
 
     def on_detach(d: Device) -> None:
+        d = replace(d, vendor_name=vendors.get(d.vendor_id) if d.vendor_id is not None else None)
         log(events.envelope("device_detached", device=events.device_block(d)))
         reporter.print_detach(d)
 
