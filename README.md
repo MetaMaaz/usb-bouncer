@@ -93,7 +93,7 @@ from a vendored copy of the public USB ID list from linux-usb.org
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,hid]"
-ruff check . && pyright && pytest
+ruff check . && ruff format --check . && pyright && pytest
 # on a Mac with Input Monitoring granted, also run the event-tap test.
 # It posts real keystrokes to whatever window has focus.
 USB_BOUNCER_HW_TESTS=1 pytest tests/test_watch.py

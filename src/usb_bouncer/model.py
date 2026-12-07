@@ -16,9 +16,10 @@ class UsbInterface:
     Empty in v0.1, populated from ioreg in v0.2. Device-supplied, unverified.
     """
 
-    interface_class: int | None   # bInterfaceClass: 0x03 HID, 0x08 mass storage
+    interface_class: int | None  # bInterfaceClass: 0x03 HID, 0x08 mass storage
     subclass: int | None
     protocol: int | None
+
 
 @dataclass(frozen=True)
 class Device:
