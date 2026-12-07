@@ -1,6 +1,7 @@
 """Tests for the watch loop, the timing detector, and the watch command."""
 
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -151,13 +152,19 @@ def _alerts(timestamps: list[float]) -> list[float]:
     return [gap for t in timestamps if (gap := detector.add(t)) is not None]
 
 
+# Opt-in: this test posts real key events to the session, so a plain pytest
+# must never run it. It also needs Input Monitoring for the running process.
 @macos_only
+@pytest.mark.skipif(not os.environ.get("USB_BOUNCER_HW_TESTS"), reason="set USB_BOUNCER_HW_TESTS=1")
 def test_real_event_tap_separates_injection_from_slow_typing():
     # End to end through macOS: synthetic key events posted to the HID stream,
     # read back through the listen-only tap. The slow run is the control: it
     # fails if event timestamps are not in the unit the detector assumes.
     quartz = pytest.importorskip("Quartz")
-    drain = hid_watch.start()
+    try:
+        drain = hid_watch.start()
+    except RuntimeError:
+        pytest.skip("Input Monitoring not granted to this process")
     time.sleep(0.2)  # let the tap thread enable the tap
 
     _type(quartz, keys=12, gap_s=0.08)
