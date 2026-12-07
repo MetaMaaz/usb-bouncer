@@ -94,7 +94,9 @@ def _watch(args: argparse.Namespace) -> int:
             detector = hid_watch.BurstDetector(args.hid_window, args.hid_threshold_ms / 1000)
             drain = hid_watch.start()
         except ImportError:
-            print('usb-bouncer: --hid needs pyobjc: pip install "usb-bouncer[hid]"', file=sys.stderr)
+            print(
+                'usb-bouncer: --hid needs pyobjc: pip install "usb-bouncer[hid]"', file=sys.stderr
+            )
             return 1
         except (RuntimeError, ValueError) as exc:
             print(f"usb-bouncer: {exc}", file=sys.stderr)
@@ -124,7 +126,12 @@ def main(argv: list[str] | None = None) -> int:
     w.add_argument("--polls", type=int, help="stop after this many polls (default: run until ^C)")
     w.add_argument("--no-log", action="store_true", help=f"do not append to {events.LOG}")
     w.add_argument("--hid", action="store_true", help="also watch keystroke timing for injection")
-    w.add_argument("--hid-threshold-ms", type=float, default=40, help="median gap that counts as a machine (default 40)")
+    w.add_argument(
+        "--hid-threshold-ms",
+        type=float,
+        default=40,
+        help="median gap that counts as a machine (default 40)",
+    )
     w.add_argument("--hid-window", type=int, default=10, help="keystrokes per window (default 10)")
     w.set_defaults(run=_watch)
     args = parser.parse_args(argv)

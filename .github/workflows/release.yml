@@ -21,7 +21,7 @@ jobs:
         run: test "v$(python -c 'import usb_bouncer; print(usb_bouncer.__version__)')" = "$GITHUB_REF_NAME"
       - name: Test before release
         run: |
-          ruff check .
+          ruff check . && ruff format --check .
           pyright
           pytest
           pip-audit .

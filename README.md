@@ -93,7 +93,7 @@ from a vendored copy of the public USB ID list from linux-usb.org
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,hid]"
-ruff check . && pyright && pytest
+ruff check . && ruff format --check . && pyright && pytest
 ```
 
 A release is cut by pushing a `v*` tag that matches the package version. The
