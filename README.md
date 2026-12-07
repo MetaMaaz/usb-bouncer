@@ -74,8 +74,12 @@ usb-bouncer watch --hid     # also flag machine-speed typing
 attaches. A RED verdict posts a macOS notification.
 
 `--hid` adds the keystroke-timing detector. It needs the optional dependency
-(`pip install -e ".[dev,hid]"`) and the Input Monitoring permission for your
-terminal, under System Settings > Privacy & Security. It flags a run of ten
+(`pip install -e ".[dev,hid]"`) and the Input Monitoring permission, under
+System Settings > Privacy & Security. macOS grants that permission to the
+terminal app you run `usb-bouncer` from, not to `usb-bouncer`: the prompt names
+the terminal, and `watch --hid` works only from a terminal app you have allowed.
+Anything else run from that terminal gets the same access, so turn it off when
+you are done. It flags a run of ten
 keystrokes whose median gap is under 40 ms, which a script does and a person
 does not. Tune it with `--hid-threshold-ms` and `--hid-window`.
 

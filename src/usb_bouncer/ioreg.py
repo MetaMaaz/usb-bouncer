@@ -58,6 +58,10 @@ def _interfaces(node: dict) -> list[UsbInterface]:
     return found
 
 
+def _strip(value: str | None) -> str | None:
+    return None if value is None else value.strip()
+
+
 def _hex(value: int | None, width: int) -> str | None:
     return None if value is None else f"0x{value:0{width}x}"
 
@@ -70,11 +74,12 @@ def _walk(node: dict, out: list[Device], seen: set[int]) -> None:
         interfaces = tuple(_interfaces(node))
         out.append(
             Device(
-                name=node.get("USB Product Name") or node["IORegistryEntryName"],
+                # devices pad their strings (a SanDisk reports " SanDisk 3.2Gen1")
+                name=(node.get("USB Product Name") or node["IORegistryEntryName"]).strip(),
                 vendor_id=node["idVendor"],
                 product_id=node.get("idProduct"),
                 vendor_name=None,  # resolved from usb.ids by the analyzer
-                manufacturer=node.get("USB Vendor Name"),  # the device's own string
+                manufacturer=_strip(node.get("USB Vendor Name")),  # the device's own string
                 serial=node.get("USB Serial Number") or node.get("kUSBSerialNumberString"),
                 bcd_device=_hex(node.get("bcdDevice"), 4),
                 location_id=_hex(node.get("locationID"), 8),

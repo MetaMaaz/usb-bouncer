@@ -82,6 +82,13 @@ def test_serial_is_read_when_present():
     assert device.serial == "ABC123"
 
 
+def test_padded_device_strings_are_stripped():
+    # as seen on a real SanDisk 3.2Gen1, 7 Dec 2026
+    node = _device(" SanDisk 3.2Gen1") | {"USB Vendor Name": " USB"}
+    (device,) = parse_ioreg([node])
+    assert (device.name, device.manufacturer) == ("SanDisk 3.2Gen1", "USB")
+
+
 def test_nothing_attached_yields_no_devices():
     assert parse_ioreg([]) == []
 

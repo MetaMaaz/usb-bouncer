@@ -38,7 +38,7 @@ def _walk(node: dict, out: list[Device]) -> None:
     if "USBDeviceKeyVendorID" in node or "USBDeviceKeyProductID" in node:
         out.append(
             Device(
-                name=node["_name"],
+                name=node["_name"].strip(),  # devices pad strings: " SanDisk 3.2Gen1"
                 vendor_id=_parse_id(node.get("USBDeviceKeyVendorID")),
                 product_id=_parse_id(node.get("USBDeviceKeyProductID")),
                 vendor_name=None,

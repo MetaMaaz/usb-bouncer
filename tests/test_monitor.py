@@ -33,6 +33,7 @@ def test_capture_yields_expected_device_count(fixture, expected):
     # command when the capture was taken, not inferred from the file.
     assert len(parse_snapshot(_snapshot(fixture))) == expected
 
+
 # Confirmed against a real capture with nothing attached: a bus with no
 # devices omits _items entirely rather than reporting an empty list, and
 # still carries _name, Driver, USBKeyHardwareType and USBKeyLocationID.
@@ -64,6 +65,7 @@ def test_empty_capture_yields_no_devices():
     assert len(snapshot["SPUSBHostDataType"]) == 2
     assert parse_snapshot(snapshot) == []
 
+
 def test_buses_are_not_devices():
     # Buses carry _name and USBKeyLocationID but no VID or PID, so a parser
     # keyed on location_id would report 14 devices from this file instead of 12.
@@ -75,7 +77,7 @@ def test_buses_are_not_devices():
     bus_locations = {b["USBKeyLocationID"] for b in buses}
     assert bus_locations.isdisjoint(d.location_id for d in devices)
     assert all(d.vendor_id is not None or d.product_id is not None for d in devices)
-    
+
 
 def test_walk_reaches_devices_nested_below_a_hub():
     # Dock tree is bus -> dock -> dock -> keyboard. Devices three levels below
@@ -85,18 +87,24 @@ def test_walk_reaches_devices_nested_below_a_hub():
     devices = parse_snapshot(_snapshot("capture_dell_dock_tree.json"))
     by_location = {d.location_id: d for d in devices}
 
-    assert by_location["0x01200000"].name == "Dell dock"       # depth 1
-    assert by_location["0x01130000"].name == "Dell dock"       # depth 2
+    assert by_location["0x01200000"].name == "Dell dock"  # depth 1
+    assert by_location["0x01130000"].name == "Dell dock"  # depth 2
     assert by_location["0x01132000"].name == "Dell KB216 Wired Keyboard"  # depth 3
-    
+
 
 def _one_device(**fields) -> dict:
     """A snapshot holding a single device node hanging off one bus."""
     return {
-        "SPUSBHostDataType": [
-            {"_name": "USB 3.1 Bus", "_items": [{"_name": "thing", **fields}]}
-        ]
+        "SPUSBHostDataType": [{"_name": "USB 3.1 Bus", "_items": [{"_name": "thing", **fields}]}]
     }
+
+
+def test_padded_name_is_stripped():
+    # as seen on a real SanDisk 3.2Gen1, 7 Dec 2026
+    snap = _one_device(USBDeviceKeyVendorID="0x0781")
+    snap["SPUSBHostDataType"][0]["_items"][0]["_name"] = " SanDisk 3.2Gen1"
+    (device,) = parse_snapshot(snap)
+    assert device.name == "SanDisk 3.2Gen1"
 
 
 def test_unparseable_id_drops_the_value_not_the_device():
@@ -131,7 +139,7 @@ def test_absent_optional_fields_are_none():
     assert device.serial is None
     assert device.bcd_device is None
     assert device.location_id is None
-    
+
 
 def test_missing_name_raises_rather_than_inventing_one():
     # _name is structural: system_profiler puts it on every node. A node
