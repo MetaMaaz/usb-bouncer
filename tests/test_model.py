@@ -27,11 +27,13 @@ def test_fingerprint_tracks_only_identifying_fields():
     # name is cosmetic and attacker-controlled, so it must not move the fingerprint
     assert _device().fingerprint() == _device(name="Totally Legit Drive").fingerprint()
 
+
 def test_device_is_hashable():
     # guards frozen=True and the tuple-not-list choice; snapshot diffing puts
     # Devices in sets to work out what attached and detached between polls
     d = _device(interfaces=(UsbInterface(0x03, 0x00, 0x00),))
     assert len({d, _device()}) == 2
+
 
 def test_interface_fields_have_no_defaults():
     # a default of None would let a parser drop interface_class silently, and

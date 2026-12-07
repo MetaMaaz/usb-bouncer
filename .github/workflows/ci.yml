@@ -50,6 +50,8 @@ jobs:
         run: pip install -e ".[dev,hid]"
       - name: Lint
         run: ruff check .
+      - name: Format
+        run: ruff format --check .
       - name: Type check
         run: pyright
       - name: Audit dependencies
